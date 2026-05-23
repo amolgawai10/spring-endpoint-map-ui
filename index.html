@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spring Endpoint Map - View Spring Boot Endpoints in IntelliJ IDEA</title>
+    <meta
+      name="description"
+      content="Spring Endpoint Map is a lightweight IntelliJ IDEA plugin that scans Java Spring MVC controllers, lists REST endpoints, filters routes, jumps to source, and marks duplicate mappings."
+    >
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#101412">
+    <meta property="og:title" content="Spring Endpoint Map - View Spring Boot Endpoints in IntelliJ IDEA">
+    <meta
+      property="og:description"
+      content="Browse, filter, navigate, and copy Java Spring MVC endpoints directly inside IntelliJ IDEA."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/endpoint-map-tool-window.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://plugins.jetbrains.com/assets/scripts/mp-widget.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Spring Endpoint Map",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareRequirements": "IntelliJ IDEA 2024.3 or newer, Java Spring MVC controllers",
+        "description": "A lightweight IntelliJ IDEA plugin that scans Java Spring MVC controllers and shows their endpoints in a tool window.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://plugins.jetbrains.com/plugin/31826-spring-endpoint-map"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Spring Endpoint Map home">
+        <span class="brand-mark">SEM</span>
+        <span>Spring Endpoint Map</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#demo">Demo</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="header-cta" href="https://plugins.jetbrains.com/plugin/31826-spring-endpoint-map">Install</a>
+    </header>
+
+    <main id="top">
+      <section class="hero section-band">
+        <div class="hero-copy">
+          <p class="eyebrow">IntelliJ IDEA plugin for Spring MVC</p>
+          <h1>View every Spring endpoint inside IntelliJ IDEA.</h1>
+          <p class="hero-text">
+            Spring Endpoint Map scans Java Spring MVC controllers and gives you a searchable route inventory with
+            source navigation, copy actions, and duplicate mapping checks.
+          </p>
+          <div class="cta-row">
+            <div id="jetbrains-install-hero" class="marketplace-install" aria-label="Install from JetBrains Marketplace">
+              <a class="fallback-install" href="https://plugins.jetbrains.com/plugin/31826-spring-endpoint-map">Get from Marketplace</a>
+            </div>
+            <a class="secondary-link" href="#demo">View demo</a>
+          </div>
+          <ul class="trust-list" aria-label="Plugin highlights">
+            <li>IntelliJ IDEA 2024.3+</li>
+            <li>Community and Ultimate</li>
+            <li>Java Spring MVC</li>
+          </ul>
+        </div>
+
+        <div class="hero-product" aria-label="Spring Endpoint Map preview">
+          <div class="product-shell">
+            <div class="ide-bar">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <strong>Spring Endpoints</strong>
+              <span>18 routes</span>
+            </div>
+            <div class="product-grid">
+              <aside class="ide-rail" aria-label="IDE tool windows">
+                <span>Project</span>
+                <span class="active">Endpoints</span>
+                <span>Run</span>
+              </aside>
+              <div class="endpoint-panel">
+                <div class="panel-search">Search method, path, controller...</div>
+                <div class="endpoint-group">
+                  <div class="endpoint-controller">BrandController</div>
+                  <div class="endpoint-row"><span class="method get">GET</span><span>/api/brands</span><em>getAll()</em></div>
+                  <div class="endpoint-row"><span class="method post">POST</span><span>/api/brands</span><em>create()</em></div>
+                  <div class="endpoint-row warning"><span class="method get">GET</span><span>/api/brands/{id}</span><em>duplicate</em></div>
+                </div>
+                <div class="endpoint-group">
+                  <div class="endpoint-controller">InventoryController</div>
+                  <div class="endpoint-row"><span class="method get">GET</span><span>/api/inventories</span><em>getAll()</em></div>
+                  <div class="endpoint-row"><span class="method put">PUT</span><span>/api/inventories/{id}</span><em>update()</em></div>
+                  <div class="endpoint-row"><span class="method delete">DELETE</span><span>/api/inventories/{id}</span><em>delete()</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-note">
+            <strong>Designed for route discovery</strong>
+            <span>Open the tool window, scan controllers, filter routes, and jump straight to the source method.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="workflow-section">
+        <div class="section-intro">
+          <p class="eyebrow">Workflow</p>
+          <h2>Built around the way Spring developers inspect APIs.</h2>
+          <p>
+            Move from scattered controller annotations to a readable endpoint inventory without leaving the editor
+            or opening a separate documentation tool.
+          </p>
+        </div>
+        <div class="workflow-grid">
+          <article>
+            <span class="step-number">01</span>
+            <h3>Scan controllers</h3>
+            <p>Find Java classes annotated with <code>@RestController</code> or <code>@Controller</code>.</p>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <h3>Combine mappings</h3>
+            <p>Read class-level and method-level paths from Spring mapping annotations.</p>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <h3>Filter fast</h3>
+            <p>Search by HTTP method, endpoint path, controller name, or Java method name.</p>
+          </article>
+          <article>
+            <span class="step-number">04</span>
+            <h3>Act on routes</h3>
+            <p>Double-click to navigate, copy endpoint text, and spot duplicate METHOD path mappings.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="demo" class="demo-section section-band">
+        <div class="demo-copy">
+          <p class="eyebrow">Real IDE preview</p>
+          <h2>See the route map where your code already lives.</h2>
+          <p>
+            Spring Endpoint Map fits into the IntelliJ workflow as a focused tool window for browsing controllers,
+            scanning route lists, and moving back to source quickly.
+          </p>
+          <div class="demo-points">
+            <span>Grouped by controller</span>
+            <span>Searchable route list</span>
+            <span>Duplicate route signal</span>
+            <span>Source navigation</span>
+          </div>
+        </div>
+        <figure class="demo-visual">
+          <img
+            src="assets/endpoint-map-tool-window.png"
+            alt="Spring Endpoint Map tool window in IntelliJ showing REST endpoints grouped by controller"
+          >
+          <figcaption>Spring Endpoint Map running inside IntelliJ IDEA.</figcaption>
+        </figure>
+      </section>
+
+      <section class="evidence-section">
+        <div class="section-intro">
+          <p class="eyebrow">Use cases</p>
+          <h2>Sharp answers to common Spring endpoint questions.</h2>
+        </div>
+        <div class="evidence-grid">
+          <article>
+            <h3>View Spring Boot endpoints in IntelliJ</h3>
+            <p>A direct route inventory without switching to browser docs, terminal output, or manual controller search.</p>
+          </article>
+          <article>
+            <h3>Review an unfamiliar API surface</h3>
+            <p>Useful when joining a project, preparing documentation, or reviewing endpoints before a release.</p>
+          </article>
+          <article>
+            <h3>Catch confusing mappings early</h3>
+            <p>Duplicate METHOD path combinations are surfaced while you are still inside the editor.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="compatibility" class="compatibility section-band">
+        <div>
+          <p class="eyebrow">Compatibility</p>
+          <h2>Focused scope, clear expectations.</h2>
+          <p>
+            The first version is intentionally narrow: strong Java Spring MVC support first, then deeper language and
+            mapping support after the scanner stabilizes.
+          </p>
+        </div>
+        <div class="compat-table" role="table" aria-label="Compatibility table">
+          <div role="row">
+            <span role="cell">IDE</span>
+            <strong role="cell">IntelliJ IDEA Community and Ultimate 2024.3+</strong>
+          </div>
+          <div role="row">
+            <span role="cell">Framework</span>
+            <strong role="cell">Java Spring MVC and Spring Boot controllers</strong>
+          </div>
+          <div role="row">
+            <span role="cell">Annotations</span>
+            <strong role="cell">@RequestMapping, @GetMapping, @PostMapping, @PutMapping, @DeleteMapping, @PatchMapping</strong>
+          </div>
+          <div role="row">
+            <span role="cell">Planned</span>
+            <strong role="cell">Kotlin PSI support after Java scanner stabilization</strong>
+          </div>
+          <div role="row">
+            <span role="cell">Limitation</span>
+            <strong role="cell">Mapping paths declared through constants are not resolved yet</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section">
+        <div class="install-copy">
+          <p class="eyebrow">Install</p>
+          <h2>Get Spring Endpoint Map from JetBrains Marketplace.</h2>
+          <p>
+            Install the plugin, open a Java Spring MVC project, and use the Spring Endpoints tool window to browse
+            your routes from inside IntelliJ IDEA.
+          </p>
+          <ul class="install-checks">
+            <li>Free Marketplace install</li>
+            <li>Works in Community and Ultimate</li>
+            <li>Designed for Java Spring projects</li>
+          </ul>
+        </div>
+        <div class="install-widgets">
+          <div id="jetbrains-card" class="marketplace-card" aria-label="Spring Endpoint Map Marketplace card"></div>
+          <div id="jetbrains-install-footer" class="marketplace-install" aria-label="Install from JetBrains Marketplace">
+            <a class="fallback-install" href="https://plugins.jetbrains.com/plugin/31826-spring-endpoint-map">Get from Marketplace</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-section section-band">
+        <div class="section-intro">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions developers ask before installing.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Does Spring Endpoint Map support Spring Boot?</summary>
+            <p>Yes. It scans Java Spring MVC controller annotations commonly used in Spring Boot projects.</p>
+          </details>
+          <details>
+            <summary>Does it work in IntelliJ IDEA Community?</summary>
+            <p>Yes. The plugin targets IntelliJ IDEA Community and Ultimate 2024.3 or newer.</p>
+          </details>
+          <details>
+            <summary>Does it support Kotlin controllers?</summary>
+            <p>Not in the first beta. Kotlin PSI support is planned after the Java scanner is stable.</p>
+          </details>
+          <details>
+            <summary>Can it navigate to the source method?</summary>
+            <p>Yes. Double-click an endpoint in the tool window to navigate to the matching controller method.</p>
+          </details>
+          <details>
+            <summary>Can it detect duplicate routes?</summary>
+            <p>Yes. Duplicate METHOD path combinations are marked in the endpoint list.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Spring Endpoint Map</strong>
+        <p>Lightweight Spring MVC endpoint discovery for IntelliJ IDEA.</p>
+      </div>
+      <a href="https://plugins.jetbrains.com/plugin/31826-spring-endpoint-map">JetBrains Marketplace</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
